@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dixon Melitt James — AI & Emerging Tech Executive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F5F2ED;
+    --charcoal: #1A1916;
+    --sand: #C8B99A;
+    --warm-mid: #8C7B66;
+    --accent: #C4874A;
+    --line: rgba(26,25,22,0.1);
+    --line-strong: rgba(26,25,22,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--charcoal);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    opacity: 0.4;
+  }
+  .cursor.hover { width: 14px; height: 14px; }
+  .cursor-ring.hover { width: 50px; height: 50px; opacity: 0.15; }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9000;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    background: transparent;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(245,242,237,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 44px; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding: 0 60px 80px;
+    position: relative;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .hero-left {
+    padding-bottom: 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--warm-mid);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--warm-mid);
+    margin-bottom: 52px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 32px;
+    border: 1px solid var(--charcoal);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+  .hero-cta:hover { background: var(--charcoal); color: var(--ivory); }
+  .hero-cta svg { transition: transform 0.3s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    border: 1px solid var(--line-strong);
+    background: var(--line-strong);
+    margin-bottom: 0;
+  }
+  .stat {
+    background: var(--ivory);
+    padding: 36px 32px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+  }
+
+  .hero-recognition {
+    width: 100%;
+    background: var(--charcoal);
+    color: var(--sand);
+    padding: 18px 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-recognition span:first-child { color: var(--accent); }
+
+  /* Section base */
+  section { padding: 120px 60px; }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    padding-top: 10px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+  }
+  .section-title em { font-style: italic; color: var(--warm-mid); }
+
+  /* About */
+  #about { border-bottom: 1px solid var(--line-strong); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 1.05rem;
+    color: var(--charcoal);
+    line-height: 1.85;
+  }
+  .about-body p + p { margin-top: 24px; }
+  .about-body strong { font-weight: 400; color: var(--accent); }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    color: var(--warm-mid);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--charcoal); }
+
+  .about-pillar {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 40px;
+    margin-bottom: 0;
+  }
+  .pillar-item {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .pillar-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .pillar-text {
+    font-size: 0.88rem;
+    color: var(--warm-mid);
+    line-height: 1.65;
+  }
+
+  /* Recognitions */
+  #recognition { background: var(--charcoal); color: var(--ivory); border-bottom: 1px solid rgba(200,185,154,0.2); }
+  #recognition .section-title { color: var(--ivory); }
+  #recognition .section-title em { color: var(--sand); }
+  #recognition .section-num { color: var(--sand); }
+
+  .recognition-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200,185,154,0.15);
+    border: 1px solid rgba(200,185,154,0.15);
+  }
+  .rec-card {
+    background: var(--charcoal);
+    padding: 48px 40px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .rec-card::after {
+    content: '↗';
+    position: absolute;
+    top: 24px; right: 28px;
+    font-size: 0.9rem;
+    color: var(--sand);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translate(-4px, 4px);
+  }
+  .rec-card:hover { background: rgba(200,185,154,0.08); }
+  .rec-card:hover::after { opacity: 1; transform: translate(0,0); }
+
+  .rec-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .rec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.4;
+  }
+  .rec-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(200,185,154,0.5);
+    margin-top: auto;
+  }
+
+  /* Speaking */
+  #speaking { border-bottom: 1px solid var(--line-strong); }
+  .speaking-list { display: flex; flex-direction: column; gap: 0; }
+  .speaking-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 32px;
+    align-items: center;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: padding-left 0.3s;
+  }
+  .speaking-item:last-child { border-bottom: 1px solid var(--line); }
+  .speaking-item:hover { padding-left: 12px; }
+
+  .speaking-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .speaking-event {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+  .speaking-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-top: 4px;
+  }
+  .speaking-arrow {
+    color: var(--warm-mid);
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .speaking-item:hover .speaking-arrow { opacity: 1; transform: translateX(4px); }
+
+  /* Exhibitions */
+  #exhibitions { background: #1f1e1b; color: var(--ivory); }
+  #exhibitions .section-title { color: var(--ivory); }
+  #exhibitions .section-title em { color: var(--sand); }
+  #exhibitions .section-num { color: var(--sand); }
+
+  .exhibitions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(200,185,154,0.12);
+    border: 1px solid rgba(200,185,154,0.12);
+  }
+  .exhibition-card {
+    background: #1f1e1b;
+    padding: 44px 32px;
+    text-decoration: none;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 200px;
+    justify-content: flex-end;
+  }
+  .exhibition-card:hover { background: rgba(196,135,74,0.06); }
+  .exhibition-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .exhibition-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.3;
+  }
+
+  /* Publications & Certs */
+  #publications { border-bottom: 1px solid var(--line-strong); }
+  .pub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--line-strong);
+    border: 1px solid var(--line-strong);
+    margin-bottom: 80px;
+  }
+  .pub-card {
+    background: var(--ivory);
+    padding: 44px 40px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .pub-card:hover { background: #F0EBE3; }
+  .pub-card::after {
+    content: '↗';
+    position: absolute;
+    top: 24px; right: 28px;
+    font-size: 0.9rem;
+    color: var(--warm-mid);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .pub-card:hover::after { opacity: 1; }
+  .pub-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .pub-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+  .pub-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--warm-mid);
+    letter-spacing: 0.1em;
+  }
+
+  /* Mentorship */
+  #mentorship { border-bottom: 1px solid var(--line-strong); }
+  .mentor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line-strong);
+    border: 1px solid var(--line-strong);
+  }
+  .mentor-card {
+    background: var(--ivory);
+    padding: 44px 40px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .mentor-card:hover { background: #F0EBE3; }
+  .mentor-card::after {
+    content: '↗';
+    position: absolute;
+    top: 24px; right: 28px;
+    font-size: 0.9rem;
+    color: var(--warm-mid);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .mentor-card:hover::after { opacity: 1; }
+  .mentor-platform {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .mentor-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+  .mentor-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--warm-mid);
+  }
+
+  /* Responsible AI */
+  #responsible-ai {
+    background: linear-gradient(135deg, #f0ebe3 0%, var(--ivory) 100%);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .ai-body p {
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    line-height: 1.85;
+    margin-bottom: 24px;
+  }
+  .ai-links { display: flex; flex-direction: column; gap: 2px; background: var(--line-strong); border: 1px solid var(--line-strong); }
+  .ai-link {
+    background: var(--ivory);
+    padding: 28px 32px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s;
+    gap: 16px;
+  }
+  .ai-link:hover { background: #ede8e0; }
+  .ai-link-left { display: flex; flex-direction: column; gap: 6px; }
+  .ai-link-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .ai-link-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--charcoal);
+  }
+  .ai-link-arrow { color: var(--warm-mid); font-size: 0.9rem; }
+
+  /* Footer / Contact */
+  footer {
+    background: var(--charcoal);
+    padding: 100px 60px 60px;
+    color: var(--ivory);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ivory);
+    margin-bottom: 24px;
+  }
+  .footer-name em { font-style: italic; color: var(--sand); }
+
+  .footer-tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0.6;
+  }
+  .footer-connect {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+  .footer-connect-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 12px; }
+  .footer-link {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--ivory);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--sand); }
+  .footer-link::before { content: '→'; font-family: sans-serif; font-size: 0.8rem; color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(200,185,154,0.15);
+    padding-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    color: rgba(200,185,154,0.4);
+    text-transform: uppercase;
+  }
+
+  /* Scroll line */
+  .scroll-line {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .scroll-line::before {
+    content: '';
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--warm-mid));
+    animation: slideDown 1.5s ease infinite;
+  }
+  .scroll-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    writing-mode: vertical-lr;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes slideDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    50.01% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 24px 28px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 28px 60px; gap: 60px; }
+    .hero-right { align-items: flex-start; }
+    .hero-stats { width: 100%; }
+    section { padding: 80px 28px; }
+    .about-grid, .ai-grid, .footer-grid { grid-template-columns: 1fr; gap: 48px; }
+    .recognition-grid { grid-template-columns: 1fr; }
+    .exhibitions-grid { grid-template-columns: 1fr 1fr; }
+    .pub-grid, .mentor-grid { grid-template-columns: 1fr; }
+    footer { padding: 60px 28px 40px; }
+    .scroll-line { display: none; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Dixon Melitt James</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#recognition">Recognition</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#mentorship">Mentorship</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">AI & Emerging Tech Executive</div>
+    <h1 class="hero-name">Dixon<br><em>Melitt</em><br>James</h1>
+    <p class="hero-title">Scaling the Future across the Middle East</p>
+    <a href="#about" class="hero-cta">
+      Explore Profile
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+        <path d="M1 5H13M9 1L13 5L9 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">MENA</div>
+        <div class="stat-label">Regional Operations</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">B2B<br>B2G</div>
+        <div class="stat-label">Partnership Focus</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Global Stages</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2025</div>
+        <div class="stat-label">Top Visionary Award</div>
+      </div>
+    </div>
+    <div class="hero-recognition">
+      <span>★</span>
+      <span>Middle East Top IT Leaders 2025 — ITP.net</span>
+    </div>
+  </div>
+
+  <div class="scroll-line">
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">Building what <em>comes next</em><br>in the Arab World</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>Dixon Melitt James is a senior executive specialised in scaling <strong>AI and emerging technology businesses</strong> across the Middle East and North Africa. With a rare combination of strategic vision and operational depth, he has built and led MENA operations from the ground up.</p>
+      <p>His expertise spans establishing regional market presence, forging high-value <strong>B2B and B2G partnerships</strong>, and cultivating long-term client relationships that compound over time. Dixon brings together technology, policy, and commerce in a region at the epicentre of global innovation.</p>
+      <p>Currently serving as <strong>Chief Innovation Officer at Air Chateau</strong>, Dixon continues to position next-generation mobility and AI at the intersection of enterprise and government.</p>
+      <div class="about-tags">
+        <span class="tag">AI Strategy</span>
+        <span class="tag">MENA Operations</span>
+        <span class="tag">B2B / B2G</span>
+        <span class="tag">Advanced Air Mobility</span>
+        <span class="tag">Digital Transformation</span>
+        <span class="tag">Responsible AI</span>
+        <span class="tag">Web3 / Blockchain</span>
+        <span class="tag">Enterprise Growth</span>
+      </div>
+    </div>
+    <div class="about-pillar reveal">
+      <div class="pillar-item">
+        <span class="pillar-num">I</span>
+        <div>
+          <div class="pillar-title">Regional Market Entry</div>
+          <p class="pillar-text">Setting up MENA operations with the infrastructure, talent, and partnerships needed to scale rapidly in complex regulatory environments.</p>
+        </div>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-num">II</span>
+        <div>
+          <div class="pillar-title">Strategic Partnerships</div>
+          <p class="pillar-text">Building durable B2B and B2G relationships that create long-term value — connecting technology providers with enterprise and government decision-makers.</p>
+        </div>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-num">III</span>
+        <div>
+          <div class="pillar-title">Innovation Leadership</div>
+          <p class="pillar-text">Driving adoption of emerging technologies — from AI and Web3 to Advanced Air Mobility — by bridging technical capability with business and policy realities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recognition -->
+<section id="recognition">
+  <div class="section-header reveal">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Recognition &<br><em>Distinctions</em></h2>
+  </div>
+  <div class="recognition-grid reveal">
+    <a href="https://www.itp.net/acn/middle-easts-top-it-leaders-2025#Dixon-Melitt-James" target="_blank" class="rec-card">
+      <span class="rec-source">ITP.net</span>
+      <div class="rec-title">Middle East's Top IT Leaders 2025</div>
+      <div class="rec-year">2025</div>
+    </a>
+    <a href="https://uaestories.com/dixon-melitt-james-leading-the-charge-in-advanced-air-mobility/" target="_blank" class="rec-card">
+      <span class="rec-source">UAE Stories</span>
+      <div class="rec-title">Leading the Charge in Advanced Air Mobility</div>
+      <div class="rec-year">Feature</div>
+    </a>
+    <a href="https://hrtoday.in/dixon-melitt-james-appointed-as-chief-innovation-officer-at-air-chateau/" target="_blank" class="rec-card">
+      <span class="rec-source">HR Today</span>
+      <div class="rec-title">Appointed Chief Innovation Officer — Air Chateau</div>
+      <div class="rec-year">Appointment</div>
+    </a>
+    <a href="https://www.linkedin.com/posts/bharatcxo_digitaltransformation-web3-blockchaininnovation-activity-7262373692297400322-iOh1" target="_blank" class="rec-card">
+      <span class="rec-source">BharatCXO</span>
+      <div class="rec-title">Digital Transformation, Web3 & Blockchain Innovation Leader</div>
+      <div class="rec-year">Recognition</div>
+    </a>
+    <a href="https://www.linkedin.com/posts/elite-leaders-excellence-club_risk-activity-7434523019500306432-Woh5" target="_blank" class="rec-card">
+      <span class="rec-source">Elite Leaders Excellence Club</span>
+      <div class="rec-title">Excellence in Risk & Innovation Leadership</div>
+      <div class="rec-year">Recognition</div>
+    </a>
+    <div class="rec-card" style="pointer-events:none; opacity:0.4;">
+      <span class="rec-source">More</span>
+      <div class="rec-title">Ongoing contributions to the regional tech ecosystem</div>
+      <div class="rec-year">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- Speaking -->
+<section id="speaking">
+  <div class="section-header reveal">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Speaker &<br><em>Thought Leader</em></h2>
+  </div>
+  <div class="speaking-list reveal">
+    <a href="https://plus.gitex.com/newfront/product/33628" target="_blank" class="speaking-item">
+      <span class="speaking-num">01</span>
+      <div>
+        <div class="speaking-event">GITEX+</div>
+        <div class="speaking-sub">Global Technology Exhibition — Dubai</div>
+      </div>
+      <span class="speaking-arrow">→</span>
+    </a>
+    <a href="https://www.riskgcc.com/portfolio/items/dixon-melitt-james" target="_blank" class="speaking-item">
+      <span class="speaking-num">02</span>
+      <div>
+        <div class="speaking-event">Risk GCC</div>
+        <div class="speaking-sub">Gulf Risk & Compliance Congress</div>
+      </div>
+      <span class="speaking-arrow">→</span>
+    </a>
+    <a href="https://www.futureitsummit.com/speaker/dixon-melitt-james/" target="_blank" class="speaking-item">
+      <span class="speaking-num">03</span>
+      <div>
+        <div class="speaking-event">Future IT Summit</div>
+        <div class="speaking-sub">Technology Leadership Conference</div>
+      </div>
+      <span class="speaking-arrow">→</span>
+    </a>
+    <a href="https://aimcongress.com/speaker/131" target="_blank" class="speaking-item">
+      <span class="speaking-num">04</span>
+      <div>
+        <div class="speaking-event">AIM Congress</div>
+        <div class="speaking-sub">AI & Innovation Management</div>
+      </div>
+      <span class="speaking-arrow">→</span>
+    </a>
+    <a href="https://websweek.peoplevents.uk/speakers/" target="_blank" class="speaking-item">
+      <span class="speaking-num">05</span>
+      <div>
+        <div class="speaking-event">Webs Week</div>
+        <div class="speaking-sub">People Events — UK</div>
+      </div>
+      <span class="speaking-arrow">→</span>
+    </a>
+    <a href="https://www.kmeacollege.ac.in/departmentcategory/webinar-on-navigating-the-realm-of-self-directed-ventures/" target="_blank" class="speaking-item">
+      <span class="speaking-num">06</span>
+      <div>
+        <div class="speaking-event">KMEA College</div>
+        <div class="speaking-sub">Webinar — Navigating Self-Directed Ventures</div>
+      </div>
+      <span class="speaking-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- Exhibitions -->
+<section id="exhibitions">
+  <div class="section-header reveal">
+    <span class="section-num">04 /</span>
+    <h2 class="section-title">Exhibitions &<br><em>Industry Presence</em></h2>
+  </div>
+  <div class="exhibitions-grid reveal">
+    <div class="exhibition-card">
+      <span class="exhibition-label">Global Tech</span>
+      <div class="exhibition-name">GITEX 2024</div>
+    </div>
+    <a href="https://logimotion.ae.messefrankfurt.com/dubai/en/exhibitor-search.detail.html/teamx.html#exhibitorheadline" target="_blank" class="exhibition-card">
+      <span class="exhibition-label">Messe Frankfurt</span>
+      <div class="exhibition-name">LogiMotion UAE — TeamX</div>
+    </a>
+    <a href="https://www.terrapinn.com/exhibition/seamless-middle-east/Past-Sponsors-and-Exhibitors.stm" target="_blank" class="exhibition-card">
+      <span class="exhibition-label">Terrapinn</span>
+      <div class="exhibition-name">Seamless Middle East</div>
+    </a>
+    <a href="https://www.terrapinn.com/exhibition/mobility-live-me/exhibitor-team-enterprise.stm" target="_blank" class="exhibition-card">
+      <span class="exhibition-label">Terrapinn</span>
+      <div class="exhibition-name">Mobility Live Middle East</div>
+    </a>
+  </div>
+</section>
+
+<!-- Publications & Certificates -->
+<section id="publications">
+  <div class="section-header reveal">
+    <span class="section-num">05 /</span>
+    <h2 class="section-title">Publications &<br><em>Credentials</em></h2>
+  </div>
+  <div class="pub-grid reveal">
+    <a href="https://web.lexisnexis.fr/fb/MENA/LMELALERT/LMELA_May2024/" target="_blank" class="pub-card">
+      <span class="pub-type">Publication</span>
+      <div class="pub-name">LexisNexis MENA Alert</div>
+      <div class="pub-sub">Legal & Business Intelligence — May 2024</div>
+    </a>
+    <a href="https://corporateinvestmenttimes.com/CIT18/Corporate-Investment-Times-May-2025.pdf" target="_blank" class="pub-card">
+      <span class="pub-type">Publication</span>
+      <div class="pub-name">Corporate Investment Times</div>
+      <div class="pub-sub">CIT Issue 18 — May 2025</div>
+    </a>
+    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7353287710394015744/" target="_blank" class="pub-card">
+      <span class="pub-type">Certification</span>
+      <div class="pub-name">Professional Credential</div>
+      <div class="pub-sub">LinkedIn Verified — 2025</div>
+    </a>
+    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7290952450453172224/" target="_blank" class="pub-card">
+      <span class="pub-type">Certification</span>
+      <div class="pub-name">Professional Credential</div>
+      <div class="pub-sub">LinkedIn Verified — 2024</div>
+    </a>
+  </div>
+</section>
+
+<!-- Responsible AI -->
+<section id="responsible-ai">
+  <div class="section-header reveal">
+    <span class="section-num">06 /</span>
+    <h2 class="section-title">Responsible AI<br><em>Advocacy</em></h2>
+  </div>
+  <div class="ai-grid">
+    <div class="ai-body reveal">
+      <p>Dixon is an active advocate for ethical, responsible AI governance — contributing to global frameworks that ensure technology serves humanity.</p>
+      <p>His involvement with leading responsible AI organisations in the UAE reflects a commitment to building trust, transparency, and accountability into AI systems at every level.</p>
+    </div>
+    <div class="ai-links reveal">
+      <a href="https://www.linkedin.com/posts/gafaiorg_web4-uaefuture-gafai-activity-7338843497648549889-teVi" target="_blank" class="ai-link">
+        <div class="ai-link-left">
+          <span class="ai-link-org">GAFAI</span>
+          <span class="ai-link-title">Web4 & UAE Future — AI Governance</span>
+        </div>
+        <span class="ai-link-arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/posts/global-council-for-responsible-ai-uae-chapter_uae-responsibleai-aiforgood-activity-7302419862792892416-DzZA" target="_blank" class="ai-link">
+        <div class="ai-link-left">
+          <span class="ai-link-org">Global Council for Responsible AI — UAE Chapter</span>
+          <span class="ai-link-title">AI for Good Initiative</span>
+        </div>
+        <span class="ai-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Mentorship -->
+<section id="mentorship">
+  <div class="section-header reveal">
+    <span class="section-num">07 /</span>
+    <h2 class="section-title">Mentorship &<br><em>Community</em></h2>
+  </div>
+  <div class="mentor-grid reveal">
+    <a href="https://www.gleac.com/mentors/dixon-melitt-james" target="_blank" class="mentor-card">
+      <span class="mentor-platform">GLEAC</span>
+      <div class="mentor-title">Verified Mentor Profile</div>
+      <div class="mentor-sub">Global platform for professional mentorship</div>
+    </a>
+    <a href="https://www.linkedin.com/posts/ignyte-ae_meet-your-new-mentor-activity-7345870359524454402-03ux" target="_blank" class="mentor-card">
+      <span class="mentor-platform">Ignyte AE</span>
+      <div class="mentor-title">Featured Mentor</div>
+      <div class="mentor-sub">UAE startup & innovation ecosystem</div>
+    </a>
+    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7424708311821733888/" target="_blank" class="mentor-card">
+      <span class="mentor-platform">LinkedIn</span>
+      <div class="mentor-title">Mentorship Activity</div>
+      <div class="mentor-sub">Ongoing leadership community engagement</div>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-name">Dixon<br><em>Melitt</em><br>James</div>
+      <div class="footer-tagline">AI & Emerging Tech — Middle East</div>
+    </div>
+    <div class="footer-connect">
+      <div>
+        <div class="footer-connect-label">Connect</div>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/dixonmelittjames" target="_blank" class="footer-link">LinkedIn</a>
+          <a href="https://www.gleac.com/mentors/dixon-melitt-james" target="_blank" class="footer-link">GLEAC Mentor Profile</a>
+          <a href="https://www.itp.net/acn/middle-easts-top-it-leaders-2025#Dixon-Melitt-James" target="_blank" class="footer-link">ITP.net — Top IT Leader 2025</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Dixon Melitt James — All Rights Reserved</span>
+    <span class="footer-copy">Dubai, UAE</span>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+  });
+
+  // Scroll nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
